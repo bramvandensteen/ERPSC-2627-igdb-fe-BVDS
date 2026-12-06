@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Launchpad</title>
+  <!-- Configuratie van het (lokale) Fiori Launchpad: één tegel per app -->
+  <script>
+    window["sap-ushell-config"] = {
+      defaultRenderer: "fiori2",
+      renderers: { fiori2: { componentData: { config: { search: "hidden", enableSearch: false } } } },
+      applications: {
+        "students-manage": {
+          title: "Studenten",
+          description: "Studenten en hun favoriete games",
+          icon: "sap-icon://employee",
+          additionalInformation: "SAPUI5.Component=students",
+          applicationType: "URL",
+          url: "/students"
+        },
+        "games-display": {
+          title: "Games",
+          description: "Catalogus van alle games",
+          icon: "sap-icon://video",
+          additionalInformation: "SAPUI5.Component=games",
+          applicationType: "URL",
+          url: "/games"
+        }
+      }
+    };
+  </script>
+  <script src="/students/test-resources/sap/ushell/bootstrap/sandbox.js" id="sap-ushell-bootstrap"></script>
+  <script id="sap-ui-bootstrap"
+    src="/students/resources/sap-ui-core.js"
+    data-sap-ui-libs="sap.m,sap.ui.core,sap.ushell,sap.fe.templates"
+    data-sap-ui-async="true"
+    data-sap-ui-theme="sap_horizon"
+    data-sap-ui-compat-version="edge"
+    data-sap-ui-language="nl"
+    data-sap-ui-frame-options="allow"></script>
+  <script>
+    sap.ui.require(["sap/ui/core/Core"], async function (Core) {
+      await Core.ready();
+      const renderer = await sap.ushell.Container.createRenderer(undefined, true);
+      renderer.placeAt("content");
+    });
+  </script>
+</head>
+<body class="sapUiBody" id="content"></body>
+</html>

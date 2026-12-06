@@ -9,12 +9,15 @@ entity Game {
       Release_date : Date;
       Cover_url    : String(100);
       Description  : LargeString;
+      to_fans      : Association to many FavoriteGame
+                       on to_fans.Game_ID = $self.Game_ID;
 }
 
 entity Student {
   key Student_ID : UUID;
       First_name : String(100);
       Last_name  : String(100);
+      Full_name  : String = First_name || ' ' || Last_name;
       to_favos   : Composition of many FavoriteGame
                      on to_favos.Student_ID = $self.Student_ID;
 }
@@ -24,4 +27,6 @@ entity FavoriteGame {
   key Student_ID : UUID;
       to_game    : Association to Game
                      on to_game.Game_ID = $self.Game_ID;
+      to_student : Association to Student
+                     on to_student.Student_ID = $self.Student_ID;
 }
